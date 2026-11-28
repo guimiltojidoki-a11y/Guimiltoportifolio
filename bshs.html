@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domingos Ferreirinha | Desenvolvedor Front-End</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif}
+  body{color:#0b2e3d;line-height:1.7;background:#eafcff}
+  a{text-decoration:none;color:inherit}
+
+  /* MENU */
+  header{background:#062a3a;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+  header .logo{font-weight:900;letter-spacing:.5px;font-size:18px}
+  header .logo span{color:#2dd4bf}
+  header nav a{margin-left:18px;font-size:14px;color:#c8eef2;font-weight:600}
+  header nav a:hover{color:#fff}
+
+  /* HERO - FOTO COM FUNDO A DESAPARECER */
+  .hero{
+    background: linear-gradient(180deg, #0e5f6e 0%, #17a2b8 35%, #5fd1c5 68%, #eafcff 100%);
+    padding:0 20px 0 20px;
+    color:white;
+  }
+  .hero-inner{max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:42px 0 0 0}
+  .hero-foto{position:relative;text-align:center}
+  .hero-foto img{
+    width:290px;height:340px;object-fit:cover;object-position:top;
+    border-radius:18px 18px 0 0;
+    border:6px solid rgba(255,255,255,.9);
+    border-bottom:none;
+    display:block;margin:0 auto;
+    /* efeito de desaparecer em baixo */
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  }
+  .hero-foto::after{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:18px;
+    background:#062a3a;color:#fff;padding:8px 16px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;
+  }
+  .hero-texto{padding:10px 0 34px 0;text-align:center}
+  .hero-texto .badge{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);padding:6px 14px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px}
+  .hero-texto h1{font-size:36px;line-height:1.1;margin:16px 0 8px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .hero-texto h1 span{color:#e0fffa}
+  .hero-texto h2{font-size:17px;font-weight:600;color:#dffcf8}
+  .hero-texto p{max-width:620px;margin:14px auto 0;color:#eefcff;font-size:15px}
+  .hero-botoes{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn-branco{background:#fff;color:#062a3a;padding:13px 22px;border-radius:30px;font-weight:800;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-transparente{background:transparent;border:2px solid #fff;color:#fff;padding:12px 22px;border-radius:30px;font-weight:700;font-size:15px}
+
+  /* SEÇÕES COM VARIAÇÃO DE TONS */
+  section{padding:38px 20px}
+  .wrap{max-width:1050px;margin:0 auto}
+  .s1{background:linear-gradient(180deg,#eafcff,#d6f7f3)}
+  .s2{background:linear-gradient(180deg,#d6f7f3,#b9efe9)}
+  .s3{background:linear-gradient(180deg,#b9efe9,#8fe4da)}
+  .s4{background:linear-gradient(180deg,#8fe4da,#4fd0c0)}
+  .s5{background:linear-gradient(180deg,#4fd0c0,#1aa8a0)}
+  .s6{background:#062a3a;color:white}
+
+  h2.titulo{font-size:26px;color:#062a3a;margin-bottom:4px}
+  .s5 h2.titulo, .s6 h2.titulo{color:white}
+  .subtitulo{color:#3a5a66;margin-bottom:20px;font-size:14px}
+  .s5 .subtitulo{color:#e6fffc}
+  .s6 .subtitulo{color:#a8d8de}
+
+  /* SOBRE */
+  .sobre-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .card{background:rgba(255,255,255,.92);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(6,42,58,.10);border:1px solid rgba(255,255,255,.8)}
+  .card h3{margin-bottom:8px;color:#062a3a}
+  .card p{font-size:14.5px;color:#35566b}
+  .destaque{background:#062a3a;color:white}
+  .destaque h3{color:#5eead4}
+  .destaque p{color:#d6f7f3}
+  .lista{list-style:none;margin-top:12px}
+  .lista li{padding:8px 0;border-bottom:1px dashed #cfe9e6;font-size:14px}
+  .lista li:last-child{border:none}
+  .lista b{color:#062a3a}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .skill{background:white;border-radius:14px;padding:18px;border-left:6px solid #0e9aa8}
+  .skill:nth-child(2){border-left-color:#14b8a6}
+  .skill:nth-child(3){border-left-color:#2dd4bf}
+  .skill:nth-child(4){border-left-color:#062a3a}
+  .skill strong{font-size:28px;color:#062a3a;display:block;line-height:1}
+  .skill span{font-size:13px;color:#5b7a88;font-weight:700;letter-spacing:.5px}
+  .barra{height:8px;background:#e0f2f0;border-radius:20px;margin-top:10px;overflow:hidden}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,#062a3a,#2dd4bf)}
+
+  /* SERVIÇOS */
+  .servicos{display:grid;grid-template-columns:1fr;gap:16px}
+  .servico{background:#062a3a;color:white;border-radius:18px;padding:24px;position:relative;overflow:hidden}
+  .servico::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;background:rgba(45,212,191,.35);border-radius:50%}
+  .servico h3{font-size:18px;margin-bottom:8px;position:relative;z-index:1}
+  .servico p{font-size:14px;color:#c8eef2;position:relative;z-index:1}
+  .servico .tag{margin-top:14px;display:inline-block;background:#2dd4bf;color:#062a3a;font-size:12px;font-weight:800;padding:6px 12px;border-radius:20px;position:relative;z-index:1}
+
+  /* PROJECTOS */
+  .projectos{display:grid;grid-template-columns:1fr;gap:18px}
+  .proj{background:white;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+  .proj img{width:100%;height:200px;object-fit:cover;display:block}
+  .proj-body{padding:20px}
+  .proj-body h3{font-size:18px;color:#062a3a}
+  .proj-body p{font-size:14px;color:#4a6b7a;margin:8px 0 14px}
+  .proj-body .tech{font-size:12px;font-weight:800;letter-spacing:.5px;color:#0e9aa8}
+
+  /* CONTACTO */
+  .contacto-box{background:linear-gradient(135deg,#0e5f6e,#14b8a6);border-radius:20px;padding:28px;text-align:center;color:white}
+  .contacto-box h2{font-size:26px}
+  .contacto-box p{color:#eafffb;margin:10px 0 20px}
+  .numero-grande{display:inline-block;background:white;color:#062a3a;font-size:22px;font-weight:900;padding:14px 28px;border-radius:12px;letter-spacing:1px}
+  .numero-grande small{display:block;font-size:12px;font-weight:700;color:#0e9aa8;letter-spacing:1px}
+  footer{text-align:center;padding:22px;font-size:13px;color:#7fb8c2;background:#041e2b}
+
+  @media(min-width:750px){
+    .hero-inner{flex-direction:row;align-items:flex-end;gap:34px;padding-top:56px}
+    .hero-foto{flex:1}
+    .hero-texto{flex:1.5;text-align:left;padding-bottom:56px}
+    .hero-texto p{margin-left:0}
+    .hero-botoes{justify-content:flex-start}
+    .sobre-grid{grid-template-columns:1.4fr 1fr}
+    .servicos{grid-template-columns:1fr 1fr 1fr}
+    .projectos{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr 1fr 1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DOMINGOS<span>.DEV</span></div>
+  <nav><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projectos">Projectos</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-foto">
+      <img src="https://i.postimg.cc/8PSY1hy7/Jk.jpg" alt="Domingos Henriques Ferreirinha">
+    </div>
+    <div class="hero-texto">
+      <span class="badge">● DISPONÍVEL PARA TRABALHOS</span>
+      <h1>Domingos Henriques<br><span>Ferreirinha</span></h1>
+      <h2>Desenvolvedor Web Front-End — Luanda, Angola</h2>
+      <p>Estudante da 12ª classe com Certificado Profissional em Informática Aplicada. Transformo ideias de negócios locais em páginas web rápidas, bonitas e fáceis de usar no celular.</p>
+      <div class="hero-botoes">
+        <a class="btn-branco" href="#projectos">Ver os meus trabalhos</a>
+        <a class="btn-transparente" href="#contacto">Entrar em contacto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="s1" id="sobre">
+  <div class="wrap">
+    <h2 class="titulo">Sobre mim</h2>
+    <p class="subtitulo">Quem sou e como trabalho</p>
+    <div class="sobre-grid">
+      <div class="card">
+        <h3>O meu foco é o cliente, não só o código.</h3>
+        <p>Eu trabalho com HTML, CSS e JavaScript para criar páginas que o dono do negócio consegue usar e o cliente consegue entender em 5 segundos: o que vendes, onde estás e como falar contigo.</p>
+        <br>
+        <p>Comecei na informática por curiosidade, hoje é a minha profissão. Cada projecto que faço, faço como se fosse para o meu próprio negócio.</p>
+        <ul class="lista">
+          <li><b>Nome:</b> Domingos Henriques Ferreirinha</li>
+          <li><b>Formação:</b> 12ª Classe — Certificado Profissional em Informática Aplicada</li>
+          <li><b>Especialidade:</b> Front-End — HTML, CSS, JavaScript</li>
+          <li><b>Localização:</b> Luanda, Angola</li>
+        </ul>
+      </div>
+      <div class="card destaque">
+        <h3>O que me diferencia</h3>
+        <p>✓ Páginas leves que abrem rápido mesmo com internet fraca</p>
+        <p style="margin-top:10px">✓ Design pensado para celular primeiro</p>
+        <p style="margin-top:10px">✓ Entrega rápida e comunicação simples</p>
+        <p style="margin-top:10px">✓ Ideal para pequenos negócios e eventos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s2">
+  <div class="wrap">
+    <h2 class="titulo">Habilidades</h2>
+    <p class="subtitulo">As ferramentas que domino</p>
+    <div class="skills">
+      <div class="skill"><strong>HTML</strong><span>ESTRUTURA DA PÁGINA</span><div class="barra"><i style="width:92%"></i></div><p style="font-size:13px;color:#5b7a88;margin-top:8px">Estrutura limpa e organizada</p></div>
+      <div class="skill"><strong>CSS</strong><span>DESIGN & ESTILO</span><div class="barra"><i style="width:88%"></i></div><p style="font-size:13px;color:#5b7a88;margin-top:8px">Cores, layouts e responsivo</p></div>
+      <div class="skill"><strong>JavaScript</strong><span>INTERATIVIDADE</span><div class="barra"><i style="width:62%"></i></div><p style="font-size:13px;color:#5b7a88;margin-top:8px">Botões, menus e animações</p></div>
+      <div class="skill"><strong>Mobile First</strong><span>PENSADO PARA CELULAR</span><div class="barra"><i style="width:90%"></i></div><p style="font-size:13px;color:#5b7a88;margin-top:8px">Perfeito no teu telefone</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s3" id="servicos">
+  <div class="wrap">
+    <h2 class="titulo">Áreas de actuação</h2>
+    <p class="subtitulo">O que posso criar para ti</p>
+    <div class="servicos">
+      <div class="servico"><h3>Páginas para Negócios</h3><p>Para empresas e lojas que querem mostrar os seus serviços, produtos e contactos de forma profissional.</p><span class="tag">EMPRESAS</span></div>
+      <div class="servico"><h3>Comércios Locais</h3><p>Barbearias, salões, cantinas, boutiques e igrejas. Página simples com fotos, horários e localização.</p><span class="tag">LOJAS LOCAIS</span></div>
+      <div class="servico"><h3>Eventos & Aniversários</h3><p>Convite digital, página de aniversário, festa ou lançamento. Bonita para partilhar com todos.</p><span class="tag">EVENTOS</span></div>
+    </div>
+    <p style="margin-top:16px;font-size:14px;color:#1a4a58">Também faço: Cartão Digital, Página de Link, Portfólio pessoal e Landing Page para produto.</p>
+  </div>
+</section>
+
+<section class="s4" id="projectos">
+  <div class="wrap">
+    <h2 class="titulo">Meus Projectos</h2>
+    <p class="subtitulo">Trabalhos já feitos e em desenvolvimento</p>
+    <div class="projectos">
+      <div class="proj">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900" alt="Barbearia">
+        <div class="proj-body">
+          <h3>Barbearia JK — Página de Marcação</h3>
+          <p>Página completa para barbearia: lista de cortes, horários, localização e botão para marcação. Feita para carregar rápido e ser fácil de usar no celular.</p>
+          <p class="tech">HTML • CSS • DESIGN RESPONSIVO</p>
+          <p style="font-size:13px"><b>Status:</b> Concluído</p>
+        </div>
+      </div>
+      <div class="proj">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900" alt="Salão">
+        <div class="proj-body">
+          <h3>Salão de Beleza — Próximo Projecto</h3>
+          <p>Espaço reservado para o próximo trabalho. Página para salão com catálogo de serviços, galeria de fotos e contacto direto.</p>
+          <p class="tech">HTML • CSS • JAVASCRIPT</p>
+          <p style="font-size:13px"><b>Status:</b> Disponível para encomenda — Liga para reservar a tua vaga.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s5" id="contacto">
+  <div class="wrap">
+    <div class="contacto-box">
+      <h2 class="titulo">Vamos criar a tua página?</h2>
+      <p>Me liga ou me manda mensagem. Fala o que precisas e eu digo como posso ajudar, sem compromisso.</p>
+      <a class="numero-grande" href="tel:+244921821761"><small>LIGA AGORA</small>921 821 761</a>
+      <p style="margin-top:18px;font-size:13px">Luanda, Angola • Respondo todos os dias • Estudante da 12ª Classe — Informática Aplicada</p>
+    </div>
+  </div>
+</section>
+
+<section class="s6">
+  <div class="wrap" style="text-align:center">
+    <h2 class="titulo">Domingos Henriques Ferreirinha</h2>
+    <p class="subtitulo">Desenvolvedor Web Front-End • HTML • CSS • JavaScript</p>
+    <p style="font-size:14px">Telefone: <b style="color:#5eead4">921 821 761</b> &nbsp;|&nbsp; Luanda, Angola</p>
+  </div>
+</section>
+
+<footer>© 2026 Domingos Henriques Ferreirinha — Todos os direitos reservados.</footer>
+
+</body>
+</html>
